@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: theme('colors.slate.50');
+}
+
+.dark body {
+  background: theme('colors.slate.950');
+}
+
+/* Recharts surfaces don't pick up our dark theme automatically; nudge the
+ * grid + axis colors via CSS so we don't have to wire props into every
+ * chart. */
+.dark .recharts-cartesian-grid line {
+  stroke: rgba(148, 163, 184, 0.15);
+}
+.dark .recharts-text {
+  fill: rgba(148, 163, 184, 0.9);
+}
+.recharts-default-tooltip {
+  border-radius: 8px !important;
+}
